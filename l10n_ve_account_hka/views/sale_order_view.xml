@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="sale_order_hka_view_form_inherited" model="ir.ui.view">
+        <field name="name">sale.order.hka.delivery.note.form</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <!-- Delivery note action buttons -->
+            <xpath expr="//button[@name='action_confirm']" position="after">
+                <button name="issue_digital_delivery_note"
+                        class="oe_highlight"
+                        string="Emitir Nota de Entrega Digital"
+                        type="object"
+                        groups="account.group_account_invoice"
+                        invisible="hka_status in ('sent', 'voided')"/>
+                <button name="void_digital_delivery_note"
+                        class="btn-danger"
+                        string="Anular Nota de Entrega Digital"
+                        type="object"
+                        groups="account.group_account_invoice"
+                        invisible="not nro_ctrl or hka_status == 'voided'"
+                        confirm="¿Está seguro de anular esta nota de entrega digital en HKA? Esta acción no se puede deshacer."/>
+                <button name="download_digital_delivery_note_pdf"
+                        string="Descargar PDF Nota de Entrega"
+                        type="object"
+                        groups="account.group_account_invoice"
+                        invisible="hka_status == 'not_sent'"/>
+                <button name="check_hka_delivery_note_status"
+                        string="Consultar Estado HKA"
+                        type="object"
+                        groups="account.group_account_invoice"
+                        invisible="hka_status == 'not_sent'"/>
+            </xpath>
+
+            <!-- HKA page after Other Information -->
+            <xpath expr="//page[@name='other_information']" position="after">
+                <page name="hka" string="HKA">
+                    <group name="hka_delivery_note" string="Estado de emisión"
+                           invisible="hka_status == 'not_sent'">
+                        <group>
+                            <field name="hka_status" readonly="1"/>
+                            <field name="nro_ctrl" readonly="1" invisible="not nro_ctrl"/>
+                            <field name="hka_assigned_date" readonly="1" invisible="not nro_ctrl"/>
+                            <field name="hka_void_reason" invisible="hka_status != 'not_sent'"/>
+                        </group>
+                        <group invisible="not url_query">
+                            <field name="url_query" widget="url" readonly="1"/>
+                            <field name="pdf_invoice" filename="pdf_invoice_name" widget="binary"/>
+                            <field name="pdf_invoice_name" invisible="1"/>
+                        </group>
+                    </group>
+                    <group name="hka_entrega" string="Guia de Despacho (Entrega)" invisible="state not in ['sale', 'done']">
+                        <field name="es_guia_despacho"/>
+                        <field name="motivo_traslado"/>
+                        <field name="descripcion_servicio" invisible="motivo_traslado != 'Reparación o perfeccionamiento'"/>
+                        <field name="tipo_producto"/>
+                        <field name="origen_producto"/>
+                        <field name="destino_producto"/>
+                        <field name="peso_volumen_total" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

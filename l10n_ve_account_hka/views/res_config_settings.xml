@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_l10n_ve_account_hka" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.l10n.ve_account_hka</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="hka" string="hka" name="digital_invoicing" groups="account.group_account_manager">
+                    <block title="HKA configuration" name="l10n_ve_account_haka_setting_container">
+                        <setting id="main_hka" string="Hka Credentials" company_dependent="1" help="">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="hka_user" class="col-lg-3 o_light_label"/>
+                                    <field name="hka_user"/>
+                                </div>
+                                <div class="row">
+                                    <label for="hka_password" class="col-lg-3 o_light_label"/>    
+                                    <field name="hka_password"/>
+                                </div>
+                                <div class="row">
+                                    <label for="hka_base_url" class="col-lg-3 o_light_label"/>
+                                    <field name="hka_base_url"/>
+                                </div>
+                                <div class="row">
+                                    <label for="is_production" class="col-lg-3 o_light_label"/>
+                                    <field name="is_production"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

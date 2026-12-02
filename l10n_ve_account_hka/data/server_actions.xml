@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Acción de servidor para confirmar retenciones de IVA sin publicarlas en HKA -->
+    <record id="action_confirm_iva_retention_without_hka" model="ir.actions.server">
+        <field name="name">Confirmar Retención IVA (sin enviar a HKA)</field>
+        <field name="model_id" ref="model_account_wh_iva"/>
+        <field name="binding_model_id" ref="model_account_wh_iva"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">records.confirm_check_without_hka()</field>
+    </record>
+
+    <record id="action_confirm_islr_retention_without_hka" model="ir.actions.server">
+        <field name="name">Confirmar Retención ISLR (sin enviar a HKA)</field>
+        <field name="model_id" ref="model_account_wh_islr_doc"/>
+        <field name="binding_model_id" ref="model_account_wh_islr_doc"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">records.action_done_without_hka()</field>
+    </record>
+</odoo>

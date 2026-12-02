@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hka_document_status_view" model="ir.ui.view">
+        <field name="name">hka.document.status.form</field>
+        <field name="model">hka.document.status</field>
+        <field name="arch" type="xml">
+            <form string="Consulta Estado Documento HKA">
+                <group>
+                    <group>
+                        <field name="document_number"/>
+                        <field name="document_type"/>
+                        <field name="serie"/>
+                    </group>
+                    <group>
+                        <field name="status_code"/>
+                        <field name="status_message"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="status_detail" readonly="1"/>
+                </group>
+                <footer>
+                    <button string="Consultar Estado" name="search_status"
+                            type="object" default_focus="1" class="btn-primary"/>
+                    <button string="Cerrar" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hka_document_status" model="ir.actions.act_window">
+        <field name="name">Consulta Estado HKA</field>
+        <field name="res_model">hka.document.status</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="hka_document_status_view"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem action="action_hka_document_status" id="hka_document_status_menu"
+              parent="account.account_transactions_menu"
+              sequence="14"/>
+</odoo>

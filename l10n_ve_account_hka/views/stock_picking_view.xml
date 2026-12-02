@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="stock_picking_hka_view_form_inherited" model="ir.ui.view">
+        <field name="name">stock.picking.hka.guia.despacho.form</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="model">stock.picking</field>
+        <field name="arch" type="xml">
+            <!-- Guía de despacho action buttons -->
+            <xpath expr="//header" position="inside">
+                <button name="issue_digital_guia_despacho"
+                        class="oe_highlight"
+                        string="Emitir Guía de Despacho Digital"
+                        type="object"
+                        groups="stock.group_stock_user"
+                        invisible="hka_status in ('sent', 'voided')"/>
+                <button name="void_digital_guia_despacho"
+                        class="btn-danger"
+                        string="Anular Guía de Despacho Digital"
+                        type="object"
+                        groups="stock.group_stock_user"
+                        invisible="not nro_ctrl or hka_status == 'voided'"
+                        confirm="¿Está seguro de anular esta guía de despacho digital en HKA? Esta acción no se puede deshacer."/>
+                <button name="download_digital_guia_despacho_pdf"
+                        string="Descargar PDF Guía de Despacho"
+                        type="object"
+                        groups="stock.group_stock_user"
+                        invisible="hka_status == 'not_sent'"/>
+                <button name="check_hka_guia_despacho_status"
+                        string="Consultar Estado HKA"
+                        type="object"
+                        groups="stock.group_stock_user"
+                        invisible="hka_status == 'not_sent'"/>
+            </xpath>
+
+            <!-- HKA page after Additional Information -->
+            <xpath expr="//page[@name='extra']" position="after">
+                <page name="hka" string="HKA">
+                    <group name="hka_guia_despacho_status" string="Estado de emisión"
+                           invisible="hka_status == 'not_sent'">
+                        <group>
+                            <field name="hka_status" readonly="1"/>
+                            <field name="nro_ctrl" readonly="1" invisible="not nro_ctrl"/>
+                            <field name="hka_assigned_date" readonly="1" invisible="not nro_ctrl"/>
+                            <field name="hka_void_reason" invisible="hka_status != 'not_sent'"/>
+                        </group>
+                        <group invisible="not url_query">
+                            <field name="url_query" widget="url" readonly="1"/>
+                            <field name="pdf_invoice" filename="pdf_invoice_name" widget="binary"/>
+                            <field name="pdf_invoice_name" invisible="1"/>
+                        </group>
+                    </group>
+                    <group name="hka_guia_despacho_datos" string="Guía de Despacho">
+                        <field name="es_guia_despacho"/>
+                        <field name="motivo_traslado"/>
+                        <field name="descripcion_servicio" invisible="motivo_traslado != 'Reparación o perfeccionamiento'"/>
+                        <field name="tipo_producto"/>
+                        <field name="origen_producto"/>
+                        <field name="destino_producto"/>
+                        <field name="peso_volumen_total" readonly="1"/>
+                        <field name="total_quantity" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

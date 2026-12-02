@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- ============================================================ -->
+    <!-- IVA Retention - Supplier form                                 -->
+    <!-- ============================================================ -->
+    <record id="account_wh_iva_hka_view_form_supplier_inherited" model="ir.ui.view">
+        <field name="name">account.wh.iva.hka.supplier.form</field>
+        <field name="inherit_id" ref="l10n_ve_full.view_wh_iva_form"/>
+        <field name="model">account.wh.iva</field>
+        <field name="arch" type="xml">
+            <!-- Buttons after Confirmar -->
+            <xpath expr="//button[@name='confirm_check']" position="after">
+                <button name="check_hka_status"
+                        string="Consultar Estado HKA"
+                        type="object"
+                        invisible="hka_status != 'sent' or type != 'in_invoice'"/>
+                <button name="download_digital_pdf"
+                        string="Descargar PDF Digital"
+                        type="object"
+                        invisible="hka_status != 'sent' or type != 'in_invoice'"/>
+            </xpath>
+
+            <!-- Fields -->
+            <xpath expr="//sheet/group[1]" position="after">
+                <group name="hka_info" string="Información HKA" invisible="hka_status != 'sent'">
+                    <group>
+                        <field name="hka_status" readonly="1"/>
+                        <field name="nro_ctrl" readonly="1" invisible="not nro_ctrl"/>
+                        <field name="nro_ctrl" readonly="1" invisible="not nro_ctrl"/>
+                        <field name="hka_assigned_date" readonly="1" invisible="not nro_ctrl"/>    
+                    </group>
+                    <group invisible="not nro_ctrl or not pdf_invoice">
+                        <field name="url_query" widget="url" readonly="1"/>
+                        <field name="pdf_invoice" filename="pdf_invoice_name" widget="binary"/>
+                        <field name="pdf_invoice_name" invisible="1"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- ISLR Retention - Supplier form                                -->
+    <!-- ============================================================ -->
+    <record id="account_wh_islr_hka_view_form_supplier_inherited" model="ir.ui.view">
+        <field name="name">account.wh.islr.doc.hka.supplier.form</field>
+        <field name="inherit_id" ref="l10n_ve_full.view_islr_form_customers"/>
+        <field name="model">account.wh.islr.doc</field>
+        <field name="arch" type="xml">
+            <!-- Buttons after Hecho / Confirmar -->
+            <xpath expr="//button[@name='action_done']" position="after">
+                <button name="check_hka_status"
+                        string="Consultar Estado HKA"
+                        type="object"
+                        invisible="hka_status != 'sent' or type != 'in_invoice'"/>
+                <button name="download_digital_pdf"
+                        string="Descargar PDF Digital"
+                        type="object"
+                        invisible="hka_status != 'sent' or type != 'in_invoice'"/>
+            </xpath>
+
+            <!-- Fields -->
+            <xpath expr="//sheet/group[1]" position="after">
+                <group name="hka_info" string="Información HKA" invisible="hka_status != 'sent'">
+                    <group>
+                        <field name="hka_status" readonly="1"/>
+                        <field name="nro_ctrl" readonly="1" invisible="not nro_ctrl"/>
+                        <field name="hka_assigned_date" readonly="1" invisible="not nro_ctrl"/>    
+                    </group>
+                    <group invisible="not nro_ctrl or not pdf_invoice">
+                        <field name="url_query" widget="url" readonly="1"/>
+                        <field name="pdf_invoice" filename="pdf_invoice_name" widget="binary"/>
+                        <field name="pdf_invoice_name" invisible="1"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

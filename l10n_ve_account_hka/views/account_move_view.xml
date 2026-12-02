@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="account_move_ecf_view_form_inherited" model="ir.ui.view">
+        <field name="name">account.move.hka.view.form</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <!-- Emit digital invoice button -->
+            <xpath expr="//button[@name='button_cancel']" position="before">
+                <button name="issue_digital_invoice"
+                        class="oe_highlight"
+                        string="Emitir Factura Digital"
+                        type="object"
+                        groups="account.group_account_invoice"
+                        invisible="not is_digital_invoice or state != 'posted' or nro_ctrl"/>
+                <button name="void_digital_invoice"
+                        class="btn-danger"
+                        string="Anular Documento Digital"
+                        type="object"
+                        groups="account.group_account_invoice"
+                        invisible="not is_digital_invoice or not nro_ctrl or hka_status == 'voided'"
+                        confirm="¿Está seguro de anular este documento digital en HKA? Esta acción no se puede deshacer."/>
+                <button name="download_digital_pdf"
+                        string="Descargar PDF Digital"
+                        type="object"
+                        groups="account.group_account_invoice"
+                        invisible="not is_digital_invoice or not nro_ctrl"/>
+                <button name="check_hka_status"
+                        string="Consultar Estado HKA"
+                        type="object"
+                        groups="account.group_account_invoice"
+                        invisible="not is_digital_invoice or not nro_ctrl"/>
+            </xpath>
+
+            <!-- HKA status fields -->
+            <xpath expr="//group[@id='header_right_group']" position="inside">
+                <field name="is_digital_invoice" invisible="1"/>
+                <field name="url_query" invisible="1"/>
+                <field name="hka_status" invisible="not is_digital_invoice"/>
+                <field name="hka_assigned_date" invisible="not is_digital_invoice" readonly="1"/>
+                <button name="open_hka_url"
+                        type="object"
+                        class="btn-link"
+                        icon="fa-external-link"
+                        string="Consultar HKA"
+                        invisible="not is_digital_invoice or not url_query"/>
+                <field name="hka_void_reason" invisible="not is_digital_invoice or hka_status != 'not_sent'"/>
+            </xpath>
+
+            <!-- PDF download field -->
+            <xpath expr="//group[@id='header_right_group']" position="after">
+                <group invisible="not is_digital_invoice or not pdf_invoice">
+                    <field name="pdf_invoice" filename="pdf_invoice_name" widget="binary"/>
+                    <field name="pdf_invoice_name" invisible="1"/>
+                </group>
+            </xpath>
+            <!-- Hide 'Anulación de Control' from l10n_ve_full when digital invoice -->
+            <xpath expr="//button[@name='button_request_cancel']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+
+            <!-- Hide 'Imprimir factura' from forma_libre_report when digital invoice -->
+            <xpath expr="//button[@name='action_set_as_printed']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+
+            <!-- Hide 'Reimprimir Factura' from forma_libre_report when digital invoice -->
+            <xpath expr="//button[@name='print_quotation']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Journal form: is_digital_invoice field -->
+    <record id="account_journal_view_form_inherited" model="ir.ui.view">
+        <field name="name">account.journal.hka.view.form</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="model">account.journal</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type']" position="after">
+                <field name="is_digital_invoice"/>
+                <field name="hka_payment_form" invisible="type not in ('bank', 'cash', 'credit')"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
